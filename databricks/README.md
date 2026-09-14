@@ -1,4 +1,4 @@
-# rxsignal — FAERS quarterly medallion pipeline
+# reportscope — FAERS quarterly medallion pipeline
 
 A Databricks medallion pipeline over the **FDA FAERS quarterly ASCII files**,
 producing the Gold tables the pharmacovigilance web application reads.
@@ -73,7 +73,7 @@ databricks/
   02_gold/nb_gold_load_exec.py                generic TEMP_VIEW -> Delta, no-NULL gate
   03_pbvi/nb_pbvi_views.py                    four Power BI views
   04_export/nb_export_to_app.py               single-file parquet for the Flask app
-  jobs/rxsignal_quarterly_job.json            Jobs API 2.1 definition
+  jobs/reportscope_quarterly_job.json            Jobs API 2.1 definition
   tests/test_statistics.py                    pytest, no Spark required
 ```
 
@@ -204,17 +204,17 @@ from the table without another run.
 Volume, DBFS mount or object store path:
 
 ```bash
-databricks fs cp config/targets.json dbfs:/mnt/rxsignal/config/targets.json
-databricks fs cp config/dme.txt      dbfs:/mnt/rxsignal/config/dme.txt
+databricks fs cp config/targets.json dbfs:/mnt/reportscope/config/targets.json
+databricks fs cp config/dme.txt      dbfs:/mnt/reportscope/config/dme.txt
 ```
 
 ### 2. Import the notebooks and create the job
 
-`notebook_path` in the job JSON assumes `/Workspace/Repos/rxsignal/databricks/...`
+`notebook_path` in the job JSON assumes `/Workspace/Repos/reportscope/databricks/...`
 — edit it to wherever the repo is imported, then:
 
 ```bash
-databricks jobs create --json @databricks/jobs/rxsignal_quarterly_job.json
+databricks jobs create --json @databricks/jobs/reportscope_quarterly_job.json
 ```
 
 ### 3. Run a quarter
@@ -244,15 +244,15 @@ needed; the notebooks import it, the tests do not.
 All parameters are Databricks widgets. No catalog, schema or path is hardcoded in
 any notebook.
 
-### Job-level (`jobs/rxsignal_quarterly_job.json`)
+### Job-level (`jobs/reportscope_quarterly_job.json`)
 
 | Parameter | Default | Notes |
 |---|---|---|
 | `quarter` | `2026q2` | `yyyyqN`; validated by the bronze notebook |
-| `catalog` | `rxsignal` | one catalog, four schemas |
+| `catalog` | `reportscope` | one catalog, four schemas |
 | `bronze_schema` / `silver_schema` / `gold_schema` / `pbvi_schema` | `bronze` / `silver` / `gold` / `pbvi` | |
 | `overwrite` | `true` | `false` makes a re-run of a loaded quarter a no-op |
-| `staging_root` | `dbfs:/mnt/rxsignal/faers_staging` | extracted ASCII files |
+| `staging_root` | `dbfs:/mnt/reportscope/faers_staging` | extracted ASCII files |
 | `config_path` | `dbfs:/mnt/.../targets.json` | drug class and therapeutic area mapping |
 | `dme_path` | `dbfs:/mnt/.../dme.txt` | designated medical events |
 | `soc_path` | *(empty)* | optional MedDRA PT-to-SOC map; see below |

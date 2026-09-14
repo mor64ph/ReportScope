@@ -22,7 +22,7 @@ import pytest
 DATABRICKS_ROOT = Path(__file__).resolve().parent.parent
 FACT_SIGNAL_NB = DATABRICKS_ROOT / "02_gold" / "nb_gold_fact_signal.py"
 FACT_STRAT_NB = DATABRICKS_ROOT / "02_gold" / "nb_gold_fact_signal_strat.py"
-JOB_JSON = DATABRICKS_ROOT / "jobs" / "rxsignal_quarterly_job.json"
+JOB_JSON = DATABRICKS_ROOT / "jobs" / "reportscope_quarterly_job.json"
 
 LN2 = math.log(2.0)
 Z = 1.96
