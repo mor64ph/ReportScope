@@ -308,14 +308,7 @@ def _setting(name: str, default: str = "") -> str:
     migration that runs after create_all finds every table already there and
     fails. One reader, and the database layer does not depend on the web layer.
     """
-    # `in` rather than a truthiness check, so setting a variable to the empty
-    # string means "explicitly unset" and stops the .env fallback. Without that
-    # there is no way for a caller to turn a setting *off* while a .env exists:
-    # scripts/check_defects.py popped SMTP_HOST to force mail into data/outbox,
-    # the pop left os.environ clean, and this function then read SMTP_HOST
-    # straight back out of .env -- so every run sent real mail through the
-    # configured Gmail account and the bounces arrived days later.
-    if name in os.environ:
+    if os.environ.get(name):
         return os.environ[name].strip()
     env_file = _PROJECT_ROOT / ".env"
     if env_file.exists():
