@@ -1,7 +1,7 @@
 """
 M1: TLS-safe OpenFDA API client.
 
-Handles Accenture corporate proxy TLS interception via Windows CA store.
+Handles corporate proxy TLS interception by trusting the Windows CA store.
 Rate limit: 240/min, 1000/day per IP without key.
 Hard constraints:
   - limit max 999 (1000 triggers API_KEY_MISSING)
