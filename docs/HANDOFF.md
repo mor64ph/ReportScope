@@ -240,12 +240,13 @@ groups (only EPC is used today, `pharm_class_moa` is already in the pulls).
 `github.com/mor64ph/drug-safety-signal-detection`, built by cloning this
 working copy into `../reportscope-public` and rewriting history there. The clone
 advice held: `.env` was never tracked, and a scan of all 243 blobs across every
-commit found no secret value. What it did find was the author address
-`…@accenture.com` on two commits including the initial one, and the same address
-inside `databricks/jobs/rxsignal_quarterly_job.json` as an `on_failure`
-recipient. A check of commit metadata alone reports clean — the second copy sat
-in a file body. **Never add the public remote to this repo:** its history still
-carries that address, and only the rewritten clone is safe to publish.
+commit found no secret value. What it did find was a work email address — on two
+commits as the author, including the initial one, and *again* inside
+`databricks/jobs/rxsignal_quarterly_job.json` as an `on_failure` recipient.
+**Checking commit metadata alone reports clean**, because the second copy sat in
+a file body; only a content grep over every blob found it. **Never add the public
+remote to this repo:** its history still carries that address on those two
+commits, and only the rewritten clone is safe to publish.
 
 *Databricks medallion pipeline* — deleted, not run. It had drifted to
 `ic025 = ic - 1.96*sqrt(var_ic)`, the frequentist bound `src/score.py` documents
