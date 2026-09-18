@@ -14,8 +14,9 @@ A pharmacovigilance signal-detection tool over FDA FAERS (the Adverse Event
 Reporting System) — 20,692,690 reports, extract of **30 July 2026**.
 
 Live: `https://reportscope.onrender.com`
-Repo: `github.com/mor64ph/ReportScope` (private), local at
-`C:\Users\hrisit.biswas\personal projects\rxsignal`
+Repos: `github.com/mor64ph/ReportScope` (private, wired to the live site) and
+`github.com/mor64ph/drug-safety-signal-detection` (public, portfolio — history
+rewritten, so **never** add its remote to the private working copy).
 
 Stack: Flask + Waitress in Docker on Render (free plan, ~45s cold start),
 Neon Postgres for accounts, Alembic migrations, Gmail SMTP, GitHub Actions for
