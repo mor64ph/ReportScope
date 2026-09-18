@@ -234,12 +234,26 @@ label sections `pharmacogenomics`, `inactive_ingredient` (allergens),
 `information_for_patients` (plain-language text); then MOA-based comparator
 groups (only EPC is used today, `pharm_class_moa` is already in the pulls).
 
-**Deferred by decision:** public snapshot repos (clone, don't copy — `.env` and
-`data/rxsignal.db` sit untracked in the working directory); the Databricks
-medallion pipeline (written, tested, never run — the only route to
-record-level `drugcharacterization`, because the API matches at report level:
-"ibuprofen AND NAUSEA" returns 19,517 reports and adding
-`drugcharacterization:1` keeps 19,487 of them).
+**Both of these are now resolved, and neither the way it was planned.**
+
+*Public snapshot repo* — done, as
+`github.com/mor64ph/drug-safety-signal-detection`, built by cloning this
+working copy into `../reportscope-public` and rewriting history there. The clone
+advice held: `.env` was never tracked, and a scan of all 243 blobs across every
+commit found no secret value. What it did find was the author address
+`…@accenture.com` on two commits including the initial one, and the same address
+inside `databricks/jobs/rxsignal_quarterly_job.json` as an `on_failure`
+recipient. A check of commit metadata alone reports clean — the second copy sat
+in a file body. **Never add the public remote to this repo:** its history still
+carries that address, and only the rewritten clone is safe to publish.
+
+*Databricks medallion pipeline* — deleted, not run. It had drifted to
+`ic025 = ic - 1.96*sqrt(var_ic)`, the frequentist bound `src/score.py` documents
+as a defect and replaced with a Bate/Norén posterior. A second implementation of
+the central statistic, unused and by then wrong, was the argument against
+keeping it. The record-level `drugcharacterization` gap it was meant to close is
+still open: the API matches at report level, so "ibuprofen AND NAUSEA" returns
+19,517 reports and adding `drugcharacterization:1` keeps 19,487 of them.
 
 **FAERS already has geography.** `occurcountry` is coded on 79.5% of reports
 and **4,637,562 are non-US** — Europe 13.94%, Asia 5.42%, Oceania 0.82%,
